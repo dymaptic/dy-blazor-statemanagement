@@ -128,7 +128,7 @@ builder.Services.AddServerStateManagement<MyStateRecord>(builder.Configuration);
 
 ## Sample Application
 
-The repository includes a comprehensive sample application - **ShipmentTracker** - that demonstrates:
+The **ShipmentTracker** sample application lives in the [GeoBlazor-Samples](https://github.com/dymaptic/GeoBlazor-Samples) repository, under `projects/ShipmentTracker` and `projects/ShipmentTracker.Client`. It demonstrates:
 
 - Real-world usage patterns
 - GeoBlazor integration for mapping functionality
@@ -141,20 +141,17 @@ The sample application tracks shipments with geospatial data visualization, show
 ## Project Structure
 
 ```
-├── src/
-│   ├── dymaptic.Blazor.StateManagement/          # Core client library
-│   │   ├── Interfaces/                           # Core interfaces
-│   │   ├── StateComponentBase.cs                 # Base component classes
-│   │   ├── ClientStateManager.cs                 # Client-side state manager
-│   │   ├── IndexedDb.cs                         # Browser storage
-│   │   └── StateRecord.cs                       # Base state record
-│   └── dymaptic.Blazor.StateManagement.Server/  # Server extensions
-│       ├── ServerStateManager.cs                # Server-side state manager
-│       ├── StateManagementDbContext.cs          # EF Core context
-│       └── StateManagementApi.cs                # API endpoints
-└── sample/
-    ├── ShipmentTracker/                         # Server-side demo app
-    └── ShipmentTracker.Client/                  # Client-side demo app
+└── src/
+    ├── dymaptic.Blazor.StateManagement/          # Core client library
+    │   ├── Interfaces/                           # Core interfaces
+    │   ├── StateComponentBase.cs                 # Base component classes
+    │   ├── ClientStateManager.cs                 # Client-side state manager
+    │   ├── IndexedDb.cs                         # Browser storage
+    │   └── StateRecord.cs                       # Base state record
+    └── dymaptic.Blazor.StateManagement.Server/  # Server extensions
+        ├── ServerStateManager.cs                # Server-side state manager
+        ├── StateManagementDbContext.cs          # EF Core context
+        └── StateManagementApi.cs                # API endpoints
 ```
 
 ## Key Concepts
