@@ -134,11 +134,16 @@ builder.Services.AddServerStateManagement<MyStateRecord>(builder.Configuration);
 The **ShipmentTracker** sample application lives in the [GeoBlazor-Samples](https://github.com/dymaptic/GeoBlazor-Samples) repository, in
 [`projects/ShipmentTracker`](https://github.com/dymaptic/GeoBlazor-Samples/tree/v5.0/projects/ShipmentTracker)
 and `projects/ShipmentTracker.Client`. That repository consumes this one as a submodule at
-`projects/dymaptic.Blazor.StateManagement`, so a fresh clone needs the submodule before the sample will
-build:
+`projects/dymaptic.Blazor.StateManagement`, and the submodule is only wired up on the `v5.0` branch, so
+clone that branch with its submodules. The sample targets `net11.0` and needs the .NET 11 SDK:
 
 ```bash
-git clone https://github.com/dymaptic/GeoBlazor-Samples.git
+git clone --branch v5.0 --recurse-submodules https://github.com/dymaptic/GeoBlazor-Samples.git
+```
+
+For a checkout that already exists, pull the submodule instead:
+
+```bash
 git -C GeoBlazor-Samples submodule update --init --recursive
 ```
 
