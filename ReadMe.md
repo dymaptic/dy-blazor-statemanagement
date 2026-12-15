@@ -149,9 +149,10 @@ git -C GeoBlazor-Samples submodule update --init --recursive
 
 The sample targets `net11.0` and needs the .NET 11 SDK, and it references GeoBlazor V5, which is not yet
 published to nuget.org. `ShipmentTracker.Client` references the `dymaptic.GeoBlazor` package directly,
-and apps under `projects/` in that repository have no project-reference switch, so packing GeoBlazor into
-the samples repository's `geoblazor_local` feed is the only route until the package is published. The
-GeoBlazor-Samples README has the pack command under "Testing a Pre-Release Package".
+and apps under `projects/` in that repository have no project-reference switch, so the sample restores
+only from a `geoblazor_local` pack of GeoBlazor V5. Packing needs a local GeoBlazor V5 source checkout,
+which the public `dymaptic/GeoBlazor` repository does not carry at the time of writing; the
+GeoBlazor-Samples README has the command under "Testing a Pre-Release Package".
 
 It demonstrates:
 
