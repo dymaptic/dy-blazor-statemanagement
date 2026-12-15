@@ -46,7 +46,7 @@ It automatically handles state synchronization, caching, and persistence across 
 
 The library consists of two main packages:
 
-### dymaptic.Blazor.StateManagement (.NET 9.0)
+### dymaptic.Blazor.StateManagement (.NET 10.0)
 Core client-side library that provides:
 - `StateComponentBase<T>`: Base component class for state-aware components
 - `CollectionStateComponentBase<T>`: Base component for managing collections
@@ -54,7 +54,7 @@ Core client-side library that provides:
 - `IndexedDb`: Browser IndexedDB integration
 - `SessionStorage`: Browser session storage wrapper
 
-### dymaptic.Blazor.StateManagement.Server (.NET 9.0)
+### dymaptic.Blazor.StateManagement.Server (.NET 10.0)
 Server-side extensions that provide:
 - `ServerStateManager<T>`: Server-side state management implementation
 - `StateManagementDbContext`: Entity Framework Core context
@@ -62,6 +62,9 @@ Server-side extensions that provide:
 - `ApplicationUser`: Identity integration
 
 ## Quick Start
+
+Both packages target `net10.0`, so an application that consumes them must also target `net10.0` or
+later.
 
 ### 1. Install Packages
 
@@ -128,7 +131,30 @@ builder.Services.AddServerStateManagement<MyStateRecord>(builder.Configuration);
 
 ## Sample Application
 
-The repository includes a comprehensive sample application - **ShipmentTracker** - that demonstrates:
+The **ShipmentTracker** sample application lives in the [GeoBlazor-Samples](https://github.com/dymaptic/GeoBlazor-Samples) repository, in
+[`projects/ShipmentTracker`](https://github.com/dymaptic/GeoBlazor-Samples/tree/v5.0/projects/ShipmentTracker)
+and `projects/ShipmentTracker.Client`. That repository consumes this one as a submodule at
+`projects/dymaptic.Blazor.StateManagement`, and the submodule is wired up on the `v5.0` branch, so
+clone that branch with its submodules:
+
+```bash
+git clone --branch v5.0 --recurse-submodules https://github.com/dymaptic/GeoBlazor-Samples.git
+```
+
+In a checkout that is already on `v5.0`, pull the submodule instead:
+
+```bash
+git -C GeoBlazor-Samples submodule update --init --recursive
+```
+
+The sample targets `net11.0` and needs the .NET 11 SDK, and it references GeoBlazor V5, which is not yet
+published to nuget.org. `ShipmentTracker.Client` references the `dymaptic.GeoBlazor` package directly,
+and apps under `projects/` in that repository have no project-reference switch, so the sample restores
+only from a `geoblazor_local` pack of GeoBlazor V5. Packing needs a local GeoBlazor V5 source checkout,
+which the public `dymaptic/GeoBlazor` repository does not carry at the time of writing; the
+GeoBlazor-Samples README has the command under "Testing a Pre-Release Package".
+
+It demonstrates:
 
 - Real-world usage patterns
 - GeoBlazor integration for mapping functionality
@@ -141,20 +167,17 @@ The sample application tracks shipments with geospatial data visualization, show
 ## Project Structure
 
 ```
-├── src/
-│   ├── dymaptic.Blazor.StateManagement/          # Core client library
-│   │   ├── Interfaces/                           # Core interfaces
-│   │   ├── StateComponentBase.cs                 # Base component classes
-│   │   ├── ClientStateManager.cs                 # Client-side state manager
-│   │   ├── IndexedDb.cs                         # Browser storage
-│   │   └── StateRecord.cs                       # Base state record
-│   └── dymaptic.Blazor.StateManagement.Server/  # Server extensions
-│       ├── ServerStateManager.cs                # Server-side state manager
-│       ├── StateManagementDbContext.cs          # EF Core context
-│       └── StateManagementApi.cs                # API endpoints
-└── sample/
-    ├── ShipmentTracker/                         # Server-side demo app
-    └── ShipmentTracker.Client/                  # Client-side demo app
+└── src/
+    ├── dymaptic.Blazor.StateManagement/          # Core client library
+    │   ├── Interfaces/                           # Core interfaces
+    │   ├── StateComponentBase.cs                 # Base component classes
+    │   ├── ClientStateManager.cs                 # Client-side state manager
+    │   ├── IndexedDb.cs                         # Browser storage
+    │   └── StateRecord.cs                       # Base state record
+    └── dymaptic.Blazor.StateManagement.Server/  # Server extensions
+        ├── ServerStateManager.cs                # Server-side state manager
+        ├── StateManagementDbContext.cs          # EF Core context
+        └── StateManagementApi.cs                # API endpoints
 ```
 
 ## Key Concepts
