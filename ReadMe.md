@@ -134,18 +134,24 @@ builder.Services.AddServerStateManagement<MyStateRecord>(builder.Configuration);
 The **ShipmentTracker** sample application lives in the [GeoBlazor-Samples](https://github.com/dymaptic/GeoBlazor-Samples) repository, in
 [`projects/ShipmentTracker`](https://github.com/dymaptic/GeoBlazor-Samples/tree/v5.0/projects/ShipmentTracker)
 and `projects/ShipmentTracker.Client`. That repository consumes this one as a submodule at
-`projects/dymaptic.Blazor.StateManagement`, and the submodule is only wired up on the `v5.0` branch, so
-clone that branch with its submodules. The sample targets `net11.0` and needs the .NET 11 SDK:
+`projects/dymaptic.Blazor.StateManagement`, and the submodule is wired up on the `v5.0` branch, so
+clone that branch with its submodules:
 
 ```bash
 git clone --branch v5.0 --recurse-submodules https://github.com/dymaptic/GeoBlazor-Samples.git
 ```
 
-For a checkout that already exists, pull the submodule instead:
+In a checkout that is already on `v5.0`, pull the submodule instead:
 
 ```bash
 git -C GeoBlazor-Samples submodule update --init --recursive
 ```
+
+The sample targets `net11.0` and needs the .NET 11 SDK, and it references GeoBlazor V5, which is not yet
+published to nuget.org. Until it is, supply the package by packing GeoBlazor into the samples
+repository's `geoblazor_local` feed, which its `nuget.config` already lists, or build against local
+GeoBlazor source with `/p:UseProjectReferences=true` and `/p:GeoBlazorProjectPath=`. The GeoBlazor-Samples
+README has the commands under "Getting Started" and "Building the solution".
 
 It demonstrates:
 
