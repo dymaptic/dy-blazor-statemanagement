@@ -46,7 +46,7 @@ It automatically handles state synchronization, caching, and persistence across 
 
 The library consists of two main packages:
 
-### dymaptic.Blazor.StateManagement (.NET 9.0)
+### dymaptic.Blazor.StateManagement (.NET 10.0)
 Core client-side library that provides:
 - `StateComponentBase<T>`: Base component class for state-aware components
 - `CollectionStateComponentBase<T>`: Base component for managing collections
@@ -54,7 +54,7 @@ Core client-side library that provides:
 - `IndexedDb`: Browser IndexedDB integration
 - `SessionStorage`: Browser session storage wrapper
 
-### dymaptic.Blazor.StateManagement.Server (.NET 9.0)
+### dymaptic.Blazor.StateManagement.Server (.NET 10.0)
 Server-side extensions that provide:
 - `ServerStateManager<T>`: Server-side state management implementation
 - `StateManagementDbContext`: Entity Framework Core context
@@ -62,6 +62,9 @@ Server-side extensions that provide:
 - `ApplicationUser`: Identity integration
 
 ## Quick Start
+
+Both packages target `net10.0`, so an application that consumes them must also target `net10.0` or
+later.
 
 ### 1. Install Packages
 
@@ -128,7 +131,18 @@ builder.Services.AddServerStateManagement<MyStateRecord>(builder.Configuration);
 
 ## Sample Application
 
-The **ShipmentTracker** sample application lives in the [GeoBlazor-Samples](https://github.com/dymaptic/GeoBlazor-Samples) repository, under `projects/ShipmentTracker` and `projects/ShipmentTracker.Client`. It demonstrates:
+The **ShipmentTracker** sample application lives in the [GeoBlazor-Samples](https://github.com/dymaptic/GeoBlazor-Samples) repository, in
+[`projects/ShipmentTracker`](https://github.com/dymaptic/GeoBlazor-Samples/tree/v5.0/projects/ShipmentTracker)
+and `projects/ShipmentTracker.Client`. That repository consumes this one as a submodule at
+`projects/dymaptic.Blazor.StateManagement`, so a fresh clone needs the submodule before the sample will
+build:
+
+```bash
+git clone https://github.com/dymaptic/GeoBlazor-Samples.git
+git -C GeoBlazor-Samples submodule update --init --recursive
+```
+
+It demonstrates:
 
 - Real-world usage patterns
 - GeoBlazor integration for mapping functionality
